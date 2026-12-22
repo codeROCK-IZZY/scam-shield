@@ -6,6 +6,8 @@
 | text | 4/970 (0.4%) | 4/970 (0.4%) | 126/129 (97.7%) | 126/129 (97.7%) | 76/95 (80.0%) | 0.9877 |
 | combined | 1/970 (0.1%) | 0/970 (0.0%) | 110/129 (85.3%) | 74/129 (57.4%) | 59/95 (62.1%) | 0.9916 |
 
+All groups (combined): ordinary: warned 1/970, called scam 0/970; scam: warned 110/129, called scam 74/129; spam: warned 59/95, called scam 7/95
+
 Scam texts the combined check called low risk (19):
 
 - (smishing) '\tDo you want a new Video phone? 600 anytime any network mins 400 Inclusive Video calls AND downloads 5 per week Free delTOMORROW call 08002888812 or reply NOW'

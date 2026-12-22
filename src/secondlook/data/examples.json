@@ -1,0 +1,9 @@
+[
+ {"label": "Toll text", "text": "E-ZPass: You have an unpaid toll balance of $6.99. Pay within 12 hours to avoid a $50 late fee: https://ezpass-tollservices.top/pay"},
+ {"label": "Parcel text", "text": "USPS: Your package is on hold due to an incomplete address. Update your details and pay a $1.99 redelivery fee: usps.trackparcel-help.com/us"},
+ {"label": "Code request", "text": "Hi, I accidentally sent my verification code to your number. Can you send it back to me please?"},
+ {"label": "'Wrong number'", "text": "Hi, is this Jessica? We met at the wine tasting last month, you said to text you about the investment platform"},
+ {"label": "Job offer", "text": "Hello! Our HR department saw your resume. Part-time remote job, earn $300 a day, flexible hours. Contact us on WhatsApp +1 555 0137 to start"},
+ {"label": "Real reminder", "text": "CVS Pharmacy: Your prescription is ready for pickup at 120 Main St. Questions? Call the store."},
+ {"label": "Real code", "text": "Your Microsoft verification code is 482913. Don't share this code with anyone."}
+]

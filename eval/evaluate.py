@@ -5,7 +5,7 @@ Sets:
   test     the held-out split; run once, at the end, with --final
   modern   40 ordinary modern texts written before any detection code; became a development set after the first run
   holdout  40 more ordinary modern texts, frozen after that first run and before any fix; run once, with --final
-  agency   scam and real texts quoted verbatim by government agencies, carriers and banks (data/agency_examples.json)
+  agency   scam and real messages quoted verbatim by US government agencies (data/agency_examples.json); run once, --final
 
 Variants: rules (red flags and link checks only), text (the trained text model alone, at its dev-picked threshold),
 combined (the app's default: signs plus the text model as corroboration),
@@ -50,7 +50,13 @@ def rows_for(name: str) -> list[dict[str, str]]:
     if name == "agency":
         items = json.loads((ROOT / "data" / "agency_examples.json").read_text(encoding="utf-8"))
         items = items["examples"] if isinstance(items, dict) else items
-        return [{"text": e["text"], "label": "scam" if e["label"] == "scam" else "ordinary", "kind": e.get("type", "")} for e in items]
+        # Robocall transcripts are scored as their own group: Second Look is built for texts and emails.
+        def label(e: dict[str, str]) -> str:
+            if e["label"] != "scam":
+                return "ordinary"
+            return "scam_call" if "robocall" in e.get("type", "") else "scam"
+
+        return [{"text": e["text"], "label": label(e), "kind": e.get("type", "")} for e in items]
     raise SystemExit(f"unknown set {name}")
 
 
@@ -131,7 +137,7 @@ def main() -> None:
     ap.add_argument("--final", action="store_true", help="required for the held-out test set")
     ap.add_argument("--review", action="store_true", help="also run the AI second opinion (needs a free model key)")
     a = ap.parse_args()
-    if a.set in ("test", "holdout") and not a.final:
+    if a.set in ("test", "holdout", "agency") and not a.final:
         raise SystemExit(f"The {a.set} set is run once, at the end. Pass --final if that's now.")
     rows = rows_for(a.set)
     variants = ["rules", "text", "combined"]
@@ -166,7 +172,9 @@ def main() -> None:
 
         md.append(f"| {v} | {cell('ordinary', 'warned')} | {cell('ordinary', 'scam_verdict')} | {cell('scam', 'warned')} | "
                   f"{cell('scam', 'scam_verdict')} | {cell('spam', 'warned')} | {s['auc_suspicious_vs_ordinary'] or '–'} |")  # fmt: skip
-    misses = [r for r in combined if r["label"] == "scam" and r["verdict"] == "low"]
+    md += ["", "All groups (combined): " + "; ".join(f"{k}: warned {v['warned']}/{v['n']}, called scam {v['scam_verdict']}/{v['n']}"
+                                                   for k, v in report["variants"]["combined"].items() if isinstance(v, dict))]  # fmt: skip
+    misses = [r for r in combined if r["label"].startswith("scam") and r["verdict"] == "low"]
     alarms = [r for r in combined if r["label"] == "ordinary" and r["verdict"] != "low"]
     report["combined_misses"] = [{"text": r["text"], "kind": r["kind"], "score": round(r["score"], 3)} for r in misses]
     report["combined_false_alarms"] = [{"text": r["text"], "kind": r["kind"], "verdict": r["verdict"], "flags": r["flags"]} for r in alarms]
