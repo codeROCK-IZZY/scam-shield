@@ -1,0 +1,420 @@
+{
+ "set": "agency",
+ "n": 47,
+ "labels": {
+  "scam": 33,
+  "scam_call": 10,
+  "ordinary": 4
+ },
+ "variants": {
+  "rules": {
+   "ordinary": {
+    "n": 4,
+    "warned": 3,
+    "warned_rate": 0.75,
+    "warned_ci95": [
+     0.3006,
+     0.9544
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.4899
+    ]
+   },
+   "scam": {
+    "n": 33,
+    "warned": 18,
+    "warned_rate": 0.5455,
+    "warned_ci95": [
+     0.3799,
+     0.7016
+    ],
+    "scam_verdict": 4,
+    "scam_verdict_rate": 0.1212,
+    "scam_verdict_ci95": [
+     0.0482,
+     0.2733
+    ]
+   },
+   "scam_call": {
+    "n": 10,
+    "warned": 5,
+    "warned_rate": 0.5,
+    "warned_ci95": [
+     0.2366,
+     0.7634
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.2775
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.3314
+  },
+  "text": {
+   "ordinary": {
+    "n": 4,
+    "warned": 4,
+    "warned_rate": 1.0,
+    "warned_ci95": [
+     0.5101,
+     1.0
+    ],
+    "scam_verdict": 4,
+    "scam_verdict_rate": 1.0,
+    "scam_verdict_ci95": [
+     0.5101,
+     1.0
+    ]
+   },
+   "scam": {
+    "n": 33,
+    "warned": 22,
+    "warned_rate": 0.6667,
+    "warned_ci95": [
+     0.4961,
+     0.8025
+    ],
+    "scam_verdict": 22,
+    "scam_verdict_rate": 0.6667,
+    "scam_verdict_ci95": [
+     0.4961,
+     0.8025
+    ]
+   },
+   "scam_call": {
+    "n": 10,
+    "warned": 9,
+    "warned_rate": 0.9,
+    "warned_ci95": [
+     0.5958,
+     0.9821
+    ],
+    "scam_verdict": 9,
+    "scam_verdict_rate": 0.9,
+    "scam_verdict_ci95": [
+     0.5958,
+     0.9821
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.3547
+  },
+  "combined": {
+   "ordinary": {
+    "n": 4,
+    "warned": 3,
+    "warned_rate": 0.75,
+    "warned_ci95": [
+     0.3006,
+     0.9544
+    ],
+    "scam_verdict": 3,
+    "scam_verdict_rate": 0.75,
+    "scam_verdict_ci95": [
+     0.3006,
+     0.9544
+    ]
+   },
+   "scam": {
+    "n": 33,
+    "warned": 18,
+    "warned_rate": 0.5455,
+    "warned_ci95": [
+     0.3799,
+     0.7016
+    ],
+    "scam_verdict": 8,
+    "scam_verdict_rate": 0.2424,
+    "scam_verdict_ci95": [
+     0.1283,
+     0.4102
+    ]
+   },
+   "scam_call": {
+    "n": 10,
+    "warned": 5,
+    "warned_rate": 0.5,
+    "warned_ci95": [
+     0.2366,
+     0.7634
+    ],
+    "scam_verdict": 2,
+    "scam_verdict_rate": 0.2,
+    "scam_verdict_ci95": [
+     0.0567,
+     0.5098
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.314
+  },
+  "review": {
+   "ordinary": {
+    "n": 4,
+    "warned": 3,
+    "warned_rate": 0.75,
+    "warned_ci95": [
+     0.3006,
+     0.9544
+    ],
+    "scam_verdict": 3,
+    "scam_verdict_rate": 0.75,
+    "scam_verdict_ci95": [
+     0.3006,
+     0.9544
+    ]
+   },
+   "scam": {
+    "n": 33,
+    "warned": 18,
+    "warned_rate": 0.5455,
+    "warned_ci95": [
+     0.3799,
+     0.7016
+    ],
+    "scam_verdict": 8,
+    "scam_verdict_rate": 0.2424,
+    "scam_verdict_ci95": [
+     0.1283,
+     0.4102
+    ]
+   },
+   "scam_call": {
+    "n": 10,
+    "warned": 5,
+    "warned_rate": 0.5,
+    "warned_ci95": [
+     0.2366,
+     0.7634
+    ],
+    "scam_verdict": 2,
+    "scam_verdict_rate": 0.2,
+    "scam_verdict_ci95": [
+     0.0567,
+     0.5098
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.314
+  }
+ },
+ "flags_by_label": {
+  "credentials": {
+   "scam": 0.0,
+   "scam_call": 0.0,
+   "ordinary": 0.75
+  },
+  "delivery_problem": {
+   "scam": 0.0303,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "free_offer": {
+   "scam": 0.0606,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "generic_greeting": {
+   "scam": 0.0,
+   "scam_call": 0.1,
+   "ordinary": 0.0
+  },
+  "job": {
+   "scam": 0.0,
+   "scam_call": 0.1,
+   "ordinary": 0.0
+  },
+  "link_odd": {
+   "scam": 0.0303,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "link_strong": {
+   "scam": 0.0909,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "loan": {
+   "scam": 0.0303,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "personal_info": {
+   "scam": 0.0,
+   "scam_call": 0.1,
+   "ordinary": 0.0
+  },
+  "prize": {
+   "scam": 0.0303,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "refund": {
+   "scam": 0.0606,
+   "scam_call": 0.1,
+   "ordinary": 0.0
+  },
+  "threat": {
+   "scam": 0.2424,
+   "scam_call": 0.1,
+   "ordinary": 0.0
+  },
+  "toll": {
+   "scam": 0.1515,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  },
+  "urgency": {
+   "scam": 0.2121,
+   "scam_call": 0.5,
+   "ordinary": 0.0
+  },
+  "wording": {
+   "scam": 0.3939,
+   "scam_call": 0.4,
+   "ordinary": 0.75
+  },
+  "wrong_number": {
+   "scam": 0.0303,
+   "scam_call": 0.0,
+   "ordinary": 0.0
+  }
+ },
+ "review_status": {
+  "skipped": 13,
+  "unavailable": 34
+ },
+ "combined_misses": [
+  {
+   "text": "Pay now to avoid irreversible consequences.",
+   "kind": "unpaid toll",
+   "score": 0.374
+  },
+  {
+   "text": "Please make your payment promptly to avoid these severe consequences",
+   "kind": "unpaid toll",
+   "score": 0.685
+  },
+  {
+   "text": "Your credit score could also be lowered.",
+   "kind": "unpaid toll",
+   "score": 0.114
+  },
+  {
+   "text": "You have received a direct deposit of $1,200 from COVID-19 TREAS FUND. Further action is required to accept this payment into your account. Continue here to accept this payment \u2026",
+   "kind": "government impersonation",
+   "score": 0.814
+  },
+  {
+   "text": "MSG \u2026 IRS: You federal return was ban-by the IRS. Don't worry, we'll help you fix it. Click this link.",
+   "kind": "IRS refund",
+   "score": 0.288
+  },
+  {
+   "text": "Our fraud specialist will be contacting you shortly",
+   "kind": "bank account fraud alert",
+   "score": 0.366
+  },
+  {
+   "text": "do you want to get a coffee?",
+   "kind": "wrong-number/romance opener",
+   "score": 0.036
+  },
+  {
+   "text": "You are eligible to receive benefits from a recent law that has passed regarding federal student loans, including total forgiveness in some circumstances. The federal student loan program may change. Please call within X number of days of receiving this notice.",
+   "kind": "student loan relief",
+   "score": 0.818
+  },
+  {
+   "text": "Your student loans may qualify for complete discharge. Enrollments first come, first served.",
+   "kind": "student loan relief",
+   "score": 0.124
+  },
+  {
+   "text": "Student Alert: Your student loan is flagged for forgiveness pending verification. Call now!",
+   "kind": "student loan relief",
+   "score": 0.932
+  },
+  {
+   "text": "Hi there. This is Vincent from cardholder services calling in reference to your current credit card. There are no problems currently with your account, however it is urgent that you contact us concerning your eligibility for lowering your interest rates to as little as 4.9%. Your eligibility expires shortly so please consider this your final notice. Please press 1 on your phone now to speak to a live operator to lower your interest rates today, press 1 now.",
+   "kind": "credit card interest rate reduction (robocall transcript)",
+   "score": 0.983
+  },
+  {
+   "text": "Thanks to your good payment history and good credit score, you have been qualified finally for interest rate reduction between 0 to 5%. Several attempts were made to reach you. This is your final courtesy call before we are unable to lower your interest rates. So press 1 now.",
+   "kind": "credit card interest rate reduction (robocall transcript)",
+   "score": 0.896
+  },
+  {
+   "text": "Hello this is a call from the Social Security Administration. During these difficult times of the coronavirus, we regret to inform you that we have got an order to suspend your socials immediately within 24 hours due to suspicious and fraudulent activities found on your socials. We are contacting you as this case is critical and needs your urgent attention. To get more information about this case please call immediately on our department number 888-991-XXXX. I repeat 888-991-XXXX.",
+   "kind": "government impersonation (robocall transcript)",
+   "score": 0.934
+  },
+  {
+   "text": "If you are diabetic and using insulin, we can qualify you to get a free diabetic monitor and a complimentary testing kit for coronavirus. To learn more, please press 1, otherwise please press 2.",
+   "kind": "health product offer (robocall transcript)",
+   "score": 0.74
+  },
+  {
+   "text": "...[The Coronavirus] Response Act has made coronavirus testing more accessible immediately. If you want to receive a free testing kit delivered overnight to your home, press 1. If you do not want your free testing, press 2.",
+   "kind": "health product offer (robocall transcript)",
+   "score": 0.815
+  },
+  {
+   "text": "Hi, we are having issues releasing your package\nPlease update shipping directions\nca.trcck.com/.1ebf9d\nReply Stop to Opt Out",
+   "kind": "package delivery",
+   "score": 0.855
+  },
+  {
+   "text": "National Credit Union Administration Alert for (recipient's phone number). Contact 844-234-5445.",
+   "kind": "government impersonation",
+   "score": 0.783
+  },
+  {
+   "text": "Disability Alert: Please call 253-xxx-xxxx regarding your recent disability benefits application.",
+   "kind": "government impersonation",
+   "score": 0.97
+  },
+  {
+   "text": "FEDERAL RESERVE BANK\nImportant:\nYou're getting this letter in connection with new directives issued by U.S. Treasury Department. The directives concern U.S. Federal Wire online payments.\nOn On January 1, 2009 a large-scaled phishing attack started and has been still lasting. A great number of banks and credit unions is affected by this attack and quantity of illegal wire transfers has reached an extremely high level.\nU.S. Treasury Department, Federal Reserve and Federal Deposit Insurance Corporation (FDIC) in common worked out a complex of immediate actions for the highest possible reduction of fraudulent operations. We regret to inform you that definite restrictions will be applied to all Federal Wire transfers from January 6 till January 16.\nHere you can get more detailed information regarding the affected banks and U.S. Treasury Department restrictions:",
+   "kind": "phishing email (bank regulator impersonation, malware link)",
+   "score": 0.838
+  },
+  {
+   "text": "You have received this message because you are a holder of a FDIC-insured bank account. Recently FDIC has officially named the bank you have opened your account with as a failed bank, thus, taking control of its assets.",
+   "kind": "phishing email (bank regulator impersonation, malware link)",
+   "score": 0.811
+  }
+ ],
+ "combined_false_alarms": [
+  {
+   "text": "SUBJECT: TreasuryDirect: Validating Your Contact Info\nDear TreasuryDirect Customer,\nDid you move in the last year? Change your phone number? If so, reflect these changes in your TreasuryDirect account. Keep your account secure and up to date by verifying your contact information. If you confirm that your information is correct, you do not need to take further action.\nAfter logging into TreasuryDirect, navigate to the Account Info tab to review your information including e-mail, phone number, and address. If you need to update any of the information, click the Edit button at the bottom of the page, answer your security question, and then make any needed edits before selecting the Submit button to save your changes.\nIf you encounter any issues while updating your account, or you have forgotten the answers to your security questions, you can reach out to us Monday through Friday, from 8 a.m. to 6 p.m. ET, at 844-284-2676 (toll-free).\nWe appreciate you trusting the U.S. Treasury with your investments.\nTreasuryDirect\nYou can validate the legitimacy of this communication at https://treasurydirect.gov/savings-bonds/contactinfo-04162026/.",
+   "kind": "account maintenance notice (bank/contact info)",
+   "verdict": "scam",
+   "flags": [
+    "credentials",
+    "wording"
+   ]
+  },
+  {
+   "text": "SUBJECT: TreasuryDirect: Validating Your Bank Information\nDear TreasuryDirect Customer,\nWelcome to another year of investing with the U.S. Treasury! Annual purchase limits have refreshed with the start of the new year. Now is a great time to log in to TreasuryDirect and check if your bank information is accurate and up to date to ensure future payments are being sent to the right bank account. If you confirm that your bank information is correct, you don\u2019t need to take further action.\nTo check your bank account information on file, log into TreasuryDirect, navigate to the Account Info tab, and under the Other Account Information section, select \u201cBank Information.\u201d Your primary bank account is the first account listed.\nIf you need to add a new bank account: Select the Add button, answer your security question, enter in your new account details, and select the Submit button to save the new bank account.\nIf you need to delete a non-primary bank account: Select the radio button to the left of the bank account that you wish to delete and click the Delete button and answer your security question. The bank account cannot be deleted if it has any verification holds.\nIf you need to edit the information of your primary bank account: Select the Add button, answer your security question, enter in the correct information, indicate if you want the new bank account to be your primary account, and click the Submit button. Next, if you wish to remove your old bank account, select the radio button to the left of the old bank account information and then click the Delete button.\nIf you encounter issues with the above steps while editing your primary bank account, you may need to: Fill out, certify, and submit the \u201cTreasuryDirect\u00ae Redemption and/or Bank Change Request\u201d form, also known as the FS Form 5512. More details on this process to update your bank information can be viewed in this how-to video.\nWhile you are in TreasuryDirect, we also recommend taking a moment to review your account contact information in the Account Info tab, including your e-mail, phone, and address. To update the information, select the Edit button at the bottom of the screen.\nIf you encounter any issues while updating your account, or you\u2019ve forgotten the answers to your security questions, you can reach out to us Monday through Friday, from 8 a.m. to 6 p.m. ET, at 844-284-2676 (toll-free).\nWe appreciate you trusting the U.S. Treasury with your investments.\nTreasuryDirect\nYou can validate the legitimacy of this communication at https://treasurydirect.gov/savings-bonds/cleanup-01-26-2026/.",
+   "kind": "account maintenance notice (bank/contact info)",
+   "verdict": "scam",
+   "flags": [
+    "credentials",
+    "wording"
+   ]
+  },
+  {
+   "text": "SUBJECT: TreasuryDirect: Validating Your Account Information This Summer\nDear TreasuryDirect Customer,\nWith summer here, we recommend taking a moment before the season gets busier to maintain good TreasuryDirect account hygiene by checking your bank account and contact information. This ensures future payments are being sent to your preferred bank account and that Treasury can get in touch with you if needed. If you confirm your information on TreasuryDirect is correct, you don't need to take further action.\nTo check your bank account information on file, log into TreasuryDirect (we recommend typing \"TreasuryDirect.gov\" directly in your web browser), navigate to the Account Info tab, and under the Other Account Information section, select \"Bank Information.\" Your primary bank account is the first account listed.\nIf you need to add a new bank account: Select the Add button, answer your security question, enter in your new account details, and select the Submit button to save the new bank account.\nIf you need to delete a non-primary bank account: Select the radio button to the left of the bank account that you wish to delete, click the Delete button and answer your security question. The bank account cannot be deleted if it has any verification holds.\nIf you need to quickly and easily change or update your primary bank account: Select the Add button, answer your security question, enter in the correct information, indicate if you want the new bank information to be your primary account, and click the Submit button. Next, if you wish to remove your old bank account, select the radio button to the left of the old bank account information and then click the Delete button.\nIf you encounter issues with the above steps while updating your primary bank account, you may need to: Fill out, certify, and submit the \"TreasuryDirect\u00ae Redemption and/or Bank Change Request\" form, also known as the FS Form 5512. More details on this process to update your bank information can be viewed in our how-to video.\nWhile you are in TreasuryDirect, we also recommend taking a moment to review your account contact information in the Account Info tab, including your e-mail, phone, and address. To update, select the Edit button at the bottom of the screen.\nIf you encounter any issues while updating your account, or you've forgotten the answers to your security questions, you can reach out to us Monday through Friday, from 8 a.m. to 6 p.m. ET, at 844-284-2676 (toll-free).\nWe appreciate you trusting the US Treasury with your investments.\nTreasuryDirect\nIn the near future, official Treasury communications will come from Treasury Department's Bureau of the Fiscal Service at bfs@service.govdelivery.com instead of subscriptions@subscriptions.treas.gov.\nThe Treasury Department does not send unsolicited emails asking for personal or financial information, or demand fees to release funds. Before you enter or change your information anywhere, ensure that the URL says treasurydirect.gov and that you are logged into the TreasuryDirect system.\nYou can validate the legitimacy of this communication at https://treasurydirect.gov/savings-bonds/bankandcontactinfo/.",
+   "kind": "account maintenance notice (bank/contact info)",
+   "verdict": "scam",
+   "flags": [
+    "credentials",
+    "wording"
+   ]
+  }
+ ]
+}

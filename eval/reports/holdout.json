@@ -1,0 +1,92 @@
+{
+ "set": "holdout",
+ "n": 40,
+ "labels": {
+  "ordinary": 40
+ },
+ "variants": {
+  "rules": {
+   "ordinary": {
+    "n": 40,
+    "warned": 0,
+    "warned_rate": 0.0,
+    "warned_ci95": [
+     0.0,
+     0.0876
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.0876
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  },
+  "text": {
+   "ordinary": {
+    "n": 40,
+    "warned": 9,
+    "warned_rate": 0.225,
+    "warned_ci95": [
+     0.1232,
+     0.375
+    ],
+    "scam_verdict": 9,
+    "scam_verdict_rate": 0.225,
+    "scam_verdict_ci95": [
+     0.1232,
+     0.375
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  },
+  "combined": {
+   "ordinary": {
+    "n": 40,
+    "warned": 0,
+    "warned_rate": 0.0,
+    "warned_ci95": [
+     0.0,
+     0.0876
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.0876
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  },
+  "review": {
+   "ordinary": {
+    "n": 40,
+    "warned": 0,
+    "warned_rate": 0.0,
+    "warned_ci95": [
+     0.0,
+     0.0876
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.0876
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  }
+ },
+ "flags_by_label": {
+  "urgency": {
+   "ordinary": 0.025
+  }
+ },
+ "review_status": {
+  "done": 10,
+  "unavailable": 30
+ },
+ "combined_misses": [],
+ "combined_false_alarms": []
+}

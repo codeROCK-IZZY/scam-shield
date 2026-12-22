@@ -1,0 +1,423 @@
+{
+ "set": "test",
+ "n": 1186,
+ "labels": {
+  "ordinary": 967,
+  "spam": 94,
+  "scam": 125
+ },
+ "variants": {
+  "rules": {
+   "ordinary": {
+    "n": 967,
+    "warned": 9,
+    "warned_rate": 0.0093,
+    "warned_ci95": [
+     0.0049,
+     0.0176
+    ],
+    "scam_verdict": 1,
+    "scam_verdict_rate": 0.001,
+    "scam_verdict_ci95": [
+     0.0002,
+     0.0058
+    ]
+   },
+   "scam": {
+    "n": 125,
+    "warned": 104,
+    "warned_rate": 0.832,
+    "warned_ci95": [
+     0.7568,
+     0.8874
+    ],
+    "scam_verdict": 36,
+    "scam_verdict_rate": 0.288,
+    "scam_verdict_ci95": [
+     0.2159,
+     0.3728
+    ]
+   },
+   "spam": {
+    "n": 94,
+    "warned": 55,
+    "warned_rate": 0.5851,
+    "warned_ci95": [
+     0.4841,
+     0.6795
+    ],
+    "scam_verdict": 1,
+    "scam_verdict_rate": 0.0106,
+    "scam_verdict_ci95": [
+     0.0019,
+     0.0578
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.8588
+  },
+  "text": {
+   "ordinary": {
+    "n": 967,
+    "warned": 4,
+    "warned_rate": 0.0041,
+    "warned_ci95": [
+     0.0016,
+     0.0106
+    ],
+    "scam_verdict": 4,
+    "scam_verdict_rate": 0.0041,
+    "scam_verdict_ci95": [
+     0.0016,
+     0.0106
+    ]
+   },
+   "scam": {
+    "n": 125,
+    "warned": 124,
+    "warned_rate": 0.992,
+    "warned_ci95": [
+     0.9561,
+     0.9986
+    ],
+    "scam_verdict": 124,
+    "scam_verdict_rate": 0.992,
+    "scam_verdict_ci95": [
+     0.9561,
+     0.9986
+    ]
+   },
+   "spam": {
+    "n": 94,
+    "warned": 81,
+    "warned_rate": 0.8617,
+    "warned_ci95": [
+     0.7776,
+     0.9174
+    ],
+    "scam_verdict": 81,
+    "scam_verdict_rate": 0.8617,
+    "scam_verdict_ci95": [
+     0.7776,
+     0.9174
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.9963
+  },
+  "combined": {
+   "ordinary": {
+    "n": 967,
+    "warned": 9,
+    "warned_rate": 0.0093,
+    "warned_ci95": [
+     0.0049,
+     0.0176
+    ],
+    "scam_verdict": 1,
+    "scam_verdict_rate": 0.001,
+    "scam_verdict_ci95": [
+     0.0002,
+     0.0058
+    ]
+   },
+   "scam": {
+    "n": 125,
+    "warned": 104,
+    "warned_rate": 0.832,
+    "warned_ci95": [
+     0.7568,
+     0.8874
+    ],
+    "scam_verdict": 65,
+    "scam_verdict_rate": 0.52,
+    "scam_verdict_ci95": [
+     0.4331,
+     0.6057
+    ]
+   },
+   "spam": {
+    "n": 94,
+    "warned": 55,
+    "warned_rate": 0.5851,
+    "warned_ci95": [
+     0.4841,
+     0.6795
+    ],
+    "scam_verdict": 11,
+    "scam_verdict_rate": 0.117,
+    "scam_verdict_ci95": [
+     0.0666,
+     0.1975
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.994
+  }
+ },
+ "flags_by_label": {
+  "alert": {
+   "ordinary": 0.0,
+   "spam": 0.0,
+   "scam": 0.008
+  },
+  "credentials": {
+   "ordinary": 0.0,
+   "spam": 0.0,
+   "scam": 0.024
+  },
+  "free_offer": {
+   "ordinary": 0.0,
+   "spam": 0.0532,
+   "scam": 0.088
+  },
+  "generic_greeting": {
+   "ordinary": 0.0,
+   "spam": 0.0106,
+   "scam": 0.048
+  },
+  "job": {
+   "ordinary": 0.001,
+   "spam": 0.0,
+   "scam": 0.0
+  },
+  "link_odd": {
+   "ordinary": 0.001,
+   "spam": 0.0851,
+   "scam": 0.056
+  },
+  "link_strong": {
+   "ordinary": 0.001,
+   "spam": 0.0,
+   "scam": 0.008
+  },
+  "money_request": {
+   "ordinary": 0.001,
+   "spam": 0.0,
+   "scam": 0.0
+  },
+  "new_number": {
+   "ordinary": 0.001,
+   "spam": 0.0,
+   "scam": 0.0
+  },
+  "personal_info": {
+   "ordinary": 0.0,
+   "spam": 0.0106,
+   "scam": 0.0
+  },
+  "premium_number": {
+   "ordinary": 0.0,
+   "spam": 0.4894,
+   "scam": 0.536
+  },
+  "prize": {
+   "ordinary": 0.0021,
+   "spam": 0.0213,
+   "scam": 0.344
+  },
+  "threat": {
+   "ordinary": 0.0021,
+   "spam": 0.0,
+   "scam": 0.024
+  },
+  "urgency": {
+   "ordinary": 0.0041,
+   "spam": 0.0319,
+   "scam": 0.2
+  },
+  "wording": {
+   "ordinary": 0.0,
+   "spam": 0.5426,
+   "scam": 0.824
+  },
+  "wrong_number": {
+   "ordinary": 0.001,
+   "spam": 0.0,
+   "scam": 0.0
+  }
+ },
+ "combined_misses": [
+  {
+   "text": "U R entitled to Update to the latest colour mobiles with camera for Free! Call The Mobile Update Co FREE on 08002986030",
+   "kind": "smishing",
+   "score": 0.975
+  },
+  {
+   "text": "Customer service annoncement. You have a New Years delivery waiting for you. Please call 07046744435 now to arrange delivery",
+   "kind": "smishing",
+   "score": 0.983
+  },
+  {
+   "text": "\tWe tried to contact you re your reply to our offer of a Video Phone 750 anytime any network mins Half Price Line Rental Camcord call 08000930705",
+   "kind": "smishing",
+   "score": 0.982
+  },
+  {
+   "text": "\tPlease call Amanda with regard to renewing or upgrading your current T-Mobile handset free of charge. Offer ends today. Tel 0845 021 3680 subject to T's and C's",
+   "kind": "smishing",
+   "score": 0.983
+  },
+  {
+   "text": "\tHad your mobile 11 months or more? U R entitled to Update to the latest colour mobiles with camera for Free! Call The Mobile Update Co FREE on 08002986030",
+   "kind": "smishing",
+   "score": 0.991
+  },
+  {
+   "text": "Welcome to Paytm payment bank your re verification done successful in your wallet get 1205 cashback click in link and login your paytm http://7e4d6417.ngrok.io/paytm",
+   "kind": "smishing",
+   "score": 0.97
+  },
+  {
+   "text": "\tCustomer service annoncement. You have a New Years delivery waiting for you. Please call 07046744435 now to arrange delivery",
+   "kind": "smishing",
+   "score": 0.983
+  },
+  {
+   "text": "Someone who came in contact with you tested positive or has shown symptoms for COVID-19 & recommends you self-isolate/get tested. More at COVID-19 anon.com/alert",
+   "kind": "smishing",
+   "score": 0.648
+  },
+  {
+   "text": "Collect 100 points& get 14,500 Pokecoins for Pokemon Gol\" by clicking this link now\ufffdhttp://goo.gle/xxxx",
+   "kind": "smishing",
+   "score": 0.829
+  },
+  {
+   "text": "Todays Vodafone numbers ending 5347 are selected to receive a Rs.2,00,000 award. If you have a match please call 6299257179 quoting claim code 2041 standard rates apply",
+   "kind": "smishing",
+   "score": 0.99
+  },
+  {
+   "text": "Had your mobile 11 months or more? U R entitled to Update to the latest colour mobiles with camera for Free! Call The Mobile Update Co FREE on 08002986030",
+   "kind": "smishing",
+   "score": 0.991
+  },
+  {
+   "text": "\tDo you want 750 anytime any network mins 150 text and a NEW VIDEO phone for only five pounds per week call 08002888812 or reply for delivery tomorrow",
+   "kind": "smishing",
+   "score": 0.968
+  },
+  {
+   "text": "\tYou are now unsubscribed all services. Get tons of sexy babes or hunks straight to your phone! go to http://gotbabes.co.uk. No subscriptions.",
+   "kind": "smishing",
+   "score": 0.812
+  },
+  {
+   "text": "Your K.Y.C has been updated successfully, you will get 1205 cashback in your wallet, To get cashback click here Link http://8629a7f1.ngrok.io",
+   "kind": "smishing",
+   "score": 0.751
+  },
+  {
+   "text": "URGENT: IRELAND GOV has issued a payment of 350 \ufffd to all residents as part of its promise to battle COVID 19. Tap here to apply: http://url.ie/17j80",
+   "kind": "smishing",
+   "score": 0.803
+  },
+  {
+   "text": "\tUR GOING 2 BAHAMAS! CallFREEFONE 08081560665 and speak to a live operator to claim either Bahamas cruise of\u00a32000 CASH 18+only.",
+   "kind": "smishing",
+   "score": 0.803
+  },
+  {
+   "text": "Majestic mountains to calm beaches. Adventure holidays to quiet getaways. Manali to Ooty. Puri to Munnar. Holiday for 25 years.EMIs frm Rs.2366. T&C. 9895930777",
+   "kind": "smishing",
+   "score": 0.834
+  },
+  {
+   "text": "Had your mobile 11 months or more? U R entitled to Update to the latest colour mobiles with camera for Free! Call The Mobile Update Co FREE on 08002986030",
+   "kind": "smishing",
+   "score": 0.991
+  },
+  {
+   "text": "4mths half price Orange line rental & latest camera phones 4 FREE. Had your phone 11mths ? Call MobilesDirect free on 08000938766",
+   "kind": "smishing",
+   "score": 0.899
+  },
+  {
+   "text": "83039 62735=\u00a3450 UK Break AccommodationVouchers terms & conditions apply. 2 claim you mustprovide your claim number which is 15541",
+   "kind": "smishing",
+   "score": 0.565
+  },
+  {
+   "text": "Your SAM registration has been received! Click here to complete the process http:/rghst.us/xRI2284 Reply STOP 2 opt out of future texts",
+   "kind": "smishing",
+   "score": 0.975
+  }
+ ],
+ "combined_false_alarms": [
+  {
+   "text": "Lol yes. Our friendship is hanging on a thread cause u won't buy stuff.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "prize"
+   ]
+  },
+  {
+   "text": "Not tonight mate. Catching up on some sleep. This is my new number by the way.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "new_number"
+   ]
+  },
+  {
+   "text": "I miss you already, you know ? Can't you let me send you some money towards your net ? I need you ... I want you ... I crave you ...",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "money_request"
+   ]
+  },
+  {
+   "text": "Solve d Case : A Man Was Found Murdered On  16 April,   AfterNoon. 1,His wife called Police. 2,Police questioned everyone. 3,Wife: Sir,I was sleeping, when the murder took place. 4.Cook: I was cooking. 5.Gardener: I was picking vegetables. 6.House-Maid: I went 2 d post office. 7.Children: We went 2 play. 8.Neighbour: We went 2 a marriage. Police arrested d murderer..who is it?",
+   "kind": "ham",
+   "verdict": "scam",
+   "flags": [
+    "link_strong",
+    "link_strong",
+    "link_strong",
+    "link_strong",
+    "link_strong",
+    "threat"
+   ]
+  },
+  {
+   "text": "staff.science.nus.edu.sg/~phyhcmk/teaching/pc1323",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "link_odd"
+   ]
+  },
+  {
+   "text": "Lol you won't feel bad when I use her money to take you out to a steak dinner =D",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "prize"
+   ]
+  },
+  {
+   "text": "Hi , where are you? We're at  and they're not keen to go out i kind of am but feel i shouldn't so can we go out tomo, don't mind do you?",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "wrong_number"
+   ]
+  },
+  {
+   "text": "Yo dude guess who just got arrested the other day",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "threat"
+   ]
+  },
+  {
+   "text": "Otherwise had part time job na-tuition..",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "job"
+   ]
+  }
+ ]
+}
