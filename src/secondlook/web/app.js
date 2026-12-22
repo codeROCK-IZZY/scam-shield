@@ -40,7 +40,7 @@ function summaryLine(r) {
   if (r.verdict === "low") {
     return n ? "Only a minor sign on its own, which ordinary messages have too." : "We found none of the usual warning signs.";
   }
-  return `${n} warning sign${n === 1 ? "" : "s"}, each marked in your message below.`;
+  return n === 1 ? "1 warning sign, marked in your message below." : `${n} warning signs, each marked in your message below.`;
 }
 
 function render(text, r) {
@@ -52,6 +52,7 @@ function render(text, r) {
   $("summary").textContent = summaryLine(r);
 
   markMessage(text, r.flags);
+  $("marked-wrap").hidden = r.flags.length === 0;
 
   const signs = $("signs");
   signs.replaceChildren();

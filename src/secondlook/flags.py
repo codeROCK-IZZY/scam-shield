@@ -148,7 +148,7 @@ RULES: tuple[Rule, ...] = (
         "toll",
         "medium",
         "Claims you owe an unpaid toll",
-        "Unpaid-toll texts have been one of the most reported scams since 2024 (FBI IC3 alert I-041824).",
+        "Unpaid-toll texts have been one of the most reported scams since 2024 (FBI IC3 public service announcement, April 2024).",
         (
             r"\b(?:unpaid|outstanding|overdue|pending|owed?)\b[^.!?\n]{0,30}\btolls?\b",
             r"\btolls?\b[^.!?\n]{0,30}\b(?:balance|due|unpaid|outstanding|invoice|violation|charges?|fees?)\b",
