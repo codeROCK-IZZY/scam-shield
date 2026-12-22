@@ -85,7 +85,7 @@ RULES: tuple[Rule, ...] = (
         "Says you won something",
         "You can't win a contest you didn't enter. 'Claim your prize' messages lead to fees or stolen details.",
         (
-            r"\b(?:you|u)(?:'ve| have| r| are)? (?:been )?(?:won|selected|chosen)\b",
+            r"\b(?:you|u)(?:'ve| have| r| are)? (?:been )?(?:won|selected|chosen)\b(?!')",
             r"\b(?:winner|prize|lottery|jackpot|sweepstakes|lucky day)\b",
             r"\bclaim (?:your |the |a )?(?:prize|reward|gift|cash|money|bonus)\b",
         ),
@@ -93,7 +93,7 @@ RULES: tuple[Rule, ...] = (
     Rule(
         "investment",
         "strong",
-        "Promises easy or guaranteed returns",
+        "Brings up investing or guaranteed returns",
         "Guaranteed profit is the core promise of investment and crypto scams.",
         (
             r"\bguaranteed (?:return|profit|income|earnings)s?\b",

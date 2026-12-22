@@ -52,3 +52,7 @@ def test_ordinary_messages_have_no_real_flags(text):
 
 def test_urgency_is_weak():
     assert {f.tier for f in find("Sorry, I'll call later, urgent work")} == {"weak"}
+
+
+def test_wont_is_not_won():
+    assert "prize" not in ids("Lol, u won't buy stuff")

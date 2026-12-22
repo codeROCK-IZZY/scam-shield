@@ -11,7 +11,7 @@ Verdicts come from counting warning signs, each quoted from the message:
   0 points   "Low risk"
 
 No warning without a reason. The text model never warns on its own: it learned from 2010s texts, where any number or
-link meant spam, and left alone it flags most ordinary modern texts (codes, reminders, bank alerts). See eval/README.md.
+link meant spam, and left alone it flags many ordinary modern texts (codes, reminders, bank alerts). See README.md.
 """
 
 from __future__ import annotations

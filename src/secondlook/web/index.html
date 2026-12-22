@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: is this text a scam?</title>
+<meta name="description" content="Paste a text message you weren't sure about. Second Look points to the exact words that are warning signs, says where any link really goes, and tells you what to do next.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/public-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#message">Skip to the message box</a>
+<header class="top">
+  <p class="name">Second Look</p>
+  <h1>Got a text you're not sure about?</h1>
+  <p class="lede">Paste it here. You'll see which words are warning signs, where any link really goes, and what to do next. Nothing you paste is saved, and links are never opened.</p>
+</header>
+
+<main>
+  <form id="form" class="ask" autocomplete="off">
+    <label for="message" class="label">The message you got</label>
+    <div class="bubble bubble-in">
+      <textarea id="message" name="message" rows="5" maxlength="2000" required
+        placeholder="Paste the whole text here, link and all"></textarea>
+    </div>
+    <div class="examples">
+      <span class="examples-label" id="ex-label">Or try one:</span>
+      <div id="examples" role="group" aria-labelledby="ex-label"></div>
+    </div>
+    <button type="submit" id="go">Check this message</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <div id="verdict" class="verdict">
+      <h2 id="headline"></h2>
+      <p id="summary" class="summary"></p>
+    </div>
+
+    <div class="marked">
+      <h3 class="section">Your message, with the warning signs marked</h3>
+      <div class="bubble bubble-in"><p id="marked"></p></div>
+    </div>
+
+    <div id="signs-wrap">
+      <h3 class="section">Why</h3>
+      <ol id="signs" class="signs"></ol>
+    </div>
+
+    <div id="links-wrap" hidden>
+      <h3 class="section">Where the link really goes</h3>
+      <ul id="links" class="links"></ul>
+    </div>
+
+    <div>
+      <h3 class="section">What to do now</h3>
+      <ol id="steps" class="steps"></ol>
+      <details id="acted-wrap" class="acted" hidden>
+        <summary>Already tapped the link, replied, or paid?</summary>
+        <ul id="acted"></ul>
+      </details>
+    </div>
+
+    <button type="button" id="again" class="again">Check another message</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>How sure is this?</strong> Second Look only warns when it can point to a reason in the message. On real scam texts published by US agencies it flagged about 6 in 10 complete messages, and it raised no alarm on 80 ordinary modern texts. So "low risk" is not a guarantee: if something feels off, contact the company or person a way you already trust.</p>
+  <p>Report scam texts by forwarding them to 7726 and at <a href="https://reportfraud.ftc.gov/" rel="noopener">reportfraud.ftc.gov</a>. Source code, test results and limits: <a href="https://github.com/codeROCK-IZZY/scam-shield" rel="noopener">github.com/codeROCK-IZZY/scam-shield</a>.</p>
+</footer>
+</body>
+</html>
