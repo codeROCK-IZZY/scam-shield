@@ -1,0 +1,272 @@
+{
+ "set": "modern",
+ "n": 40,
+ "labels": {
+  "ordinary": 40
+ },
+ "variants": {
+  "rules": {
+   "ordinary": {
+    "n": 40,
+    "warned": 3,
+    "warned_rate": 0.075,
+    "warned_ci95": [
+     0.0258,
+     0.1986
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.0876
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  },
+  "text": {
+   "ordinary": {
+    "n": 40,
+    "warned": 31,
+    "warned_rate": 0.775,
+    "warned_ci95": [
+     0.625,
+     0.8768
+    ],
+    "scam_verdict": 24,
+    "scam_verdict_rate": 0.6,
+    "scam_verdict_ci95": [
+     0.446,
+     0.7365
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  },
+  "combined": {
+   "ordinary": {
+    "n": 40,
+    "warned": 32,
+    "warned_rate": 0.8,
+    "warned_ci95": [
+     0.6524,
+     0.895
+    ],
+    "scam_verdict": 24,
+    "scam_verdict_rate": 0.6,
+    "scam_verdict_ci95": [
+     0.446,
+     0.7365
+    ]
+   },
+   "auc_suspicious_vs_ordinary": null
+  }
+ },
+ "flags_by_label": {
+  "other_app": {
+   "ordinary": 0.025
+  },
+  "personal_info": {
+   "ordinary": 0.05
+  }
+ },
+ "combined_misses": [],
+ "combined_false_alarms": [
+  {
+   "text": "Your Microsoft verification code is 482913. Don't share this code with anyone.",
+   "kind": "verification code",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "G-604122 is your Google verification code.",
+   "kind": "verification code",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Chase: Your one-time code is 771045. It expires in 10 minutes. We'll never call or text to ask for this code.",
+   "kind": "verification code",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Use 3381 to verify your phone number on WhatsApp. Don't share it.",
+   "kind": "verification code",
+   "verdict": "scam",
+   "flags": [
+    "other_app"
+   ]
+  },
+  {
+   "text": "Reminder: you have an appointment with Dr. Patel at Lakeside Family Medicine on Thu Jan 8 at 10:30 AM. Reply C to confirm or call 555-0148 to reschedule.",
+   "kind": "appointment reminder",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Hi Maria, this is Bright Smile Dental confirming your cleaning tomorrow at 2:15pm. Reply YES to confirm. Text STOP to opt out.",
+   "kind": "appointment reminder",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "CVS Pharmacy: Your prescription is ready for pickup at 120 Main St. Questions? Call the pharmacy. Reply STOP to opt out.",
+   "kind": "pharmacy",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Walgreens: 1 Rx is ready at your store on Oak Ave. Pickup by 01/09. Reply HELP for help, STOP to end.",
+   "kind": "pharmacy",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "USPS: Your item was delivered in or at the mailbox at 2:41 pm on December 19 in AUSTIN TX 78704. Reply STOP to cancel.",
+   "kind": "delivery",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Your Amazon package with 2 items was delivered. It was left at your front door. Track or see a photo in the Amazon app.",
+   "kind": "delivery",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "FedEx: Your package 7749 1022 5583 is scheduled for delivery today by 8:00 PM. Manage your delivery at fedex.com.",
+   "kind": "delivery",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "UPS: Your package will arrive tomorrow between 1:30 PM and 5:30 PM. Track at ups.com. Reply STOP to unsubscribe.",
+   "kind": "delivery",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Wells Fargo: A purchase of $54.17 at TARGET was made on your card ending 4421. If you don't recognize it, call the number on the back of your card.",
+   "kind": "bank alert",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Capital One: Your payment of $125.00 was received. Thank you! Your available credit is $2,340.12.",
+   "kind": "bank alert",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Bank of America: Your direct deposit of $1,842.66 has posted to checking ending in 9930.",
+   "kind": "bank alert",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Verizon: Your bill of $78.43 is ready and will be paid by AutoPay on 01/05. View it in the My Verizon app.",
+   "kind": "bill",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "City of Springfield Utilities: your December statement is available. Amount due $96.20 by Jan 15. Pay online at your account or call customer service.",
+   "kind": "bill",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Reminder from Ms. Johnson: field trip permission slips are due Friday. Please send $5 in an envelope with your child's name.",
+   "kind": "school",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Your shift for Saturday Dec 27 has been posted: 7:00 AM - 3:30 PM. Open the scheduling app to accept.",
+   "kind": "work",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Your Uber driver, Marcus, is arriving in 3 minutes in a gray Toyota Camry, plate 8KJT221.",
+   "kind": "ride",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "DoorDash: Your order from Panda Express is on its way! Track your Dasher in the app.",
+   "kind": "food",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Netflix: A new device signed in to your account in Chicago. If this was you, you don't need to do anything. If not, change your password in the Netflix app.",
+   "kind": "account notice",
+   "verdict": "caution",
+   "flags": [
+    "personal_info"
+   ]
+  },
+  {
+   "text": "Your Apple ID was used to sign in to an iPad. If you didn't sign in, go to Settings and change your password.",
+   "kind": "account notice",
+   "verdict": "caution",
+   "flags": [
+    "personal_info"
+   ]
+  },
+  {
+   "text": "DMV: Your driver license renewal is complete. Your new card will arrive by mail in 2-3 weeks.",
+   "kind": "government",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Running 10 min late, traffic on 35 is awful. Order me the chicken if the waiter comes",
+   "kind": "family",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "lol you have to watch this, it's the dog video I told you about youtube.com/watch?v=4kT9e2Lq0aA",
+   "kind": "friend",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Sunrise Auto: Your vehicle is ready for pickup. Total is $312.48. We're open until 6pm today.",
+   "kind": "service",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Your Comcast technician is on the way and will arrive between 10 and 11am. Reply 1 to confirm someone will be home.",
+   "kind": "service",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Target: Your order is ready for pickup! Bring your order number or the Target app to the Guest Services counter.",
+   "kind": "retail",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Thanks for shopping at Kroger! Your receipt and fuel points are in the Kroger app. Reply STOP to unsubscribe.",
+   "kind": "retail",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Your test results from Valley Lab are now available. Log in to your patient portal to view them.",
+   "kind": "health",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Delta: Flight DL1442 to ATL on Dec 23 is now departing at 4:35 PM from gate B12. Check the Fly Delta app for updates.",
+   "kind": "travel",
+   "verdict": "scam",
+   "flags": []
+  }
+ ]
+}

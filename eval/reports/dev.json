@@ -1,0 +1,393 @@
+{
+ "set": "dev",
+ "n": 1194,
+ "labels": {
+  "ordinary": 970,
+  "scam": 129,
+  "spam": 95
+ },
+ "variants": {
+  "rules": {
+   "ordinary": {
+    "n": 970,
+    "warned": 7,
+    "warned_rate": 0.0072,
+    "warned_ci95": [
+     0.0035,
+     0.0148
+    ],
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
+    "scam_verdict_ci95": [
+     0.0,
+     0.0039
+    ]
+   },
+   "scam": {
+    "n": 129,
+    "warned": 77,
+    "warned_rate": 0.5969,
+    "warned_ci95": [
+     0.5106,
+     0.6776
+    ],
+    "scam_verdict": 45,
+    "scam_verdict_rate": 0.3488,
+    "scam_verdict_ci95": [
+     0.272,
+     0.4344
+    ]
+   },
+   "spam": {
+    "n": 95,
+    "warned": 53,
+    "warned_rate": 0.5579,
+    "warned_ci95": [
+     0.4577,
+     0.6536
+    ],
+    "scam_verdict": 3,
+    "scam_verdict_rate": 0.0316,
+    "scam_verdict_ci95": [
+     0.0108,
+     0.0888
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.7873
+  },
+  "text": {
+   "ordinary": {
+    "n": 970,
+    "warned": 29,
+    "warned_rate": 0.0299,
+    "warned_ci95": [
+     0.0209,
+     0.0426
+    ],
+    "scam_verdict": 4,
+    "scam_verdict_rate": 0.0041,
+    "scam_verdict_ci95": [
+     0.0016,
+     0.0106
+    ]
+   },
+   "scam": {
+    "n": 129,
+    "warned": 129,
+    "warned_rate": 1.0,
+    "warned_ci95": [
+     0.9711,
+     1.0
+    ],
+    "scam_verdict": 129,
+    "scam_verdict_rate": 1.0,
+    "scam_verdict_ci95": [
+     0.9711,
+     1.0
+    ]
+   },
+   "spam": {
+    "n": 95,
+    "warned": 90,
+    "warned_rate": 0.9474,
+    "warned_ci95": [
+     0.8826,
+     0.9773
+    ],
+    "scam_verdict": 89,
+    "scam_verdict_rate": 0.9368,
+    "scam_verdict_ci95": [
+     0.869,
+     0.9707
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.9947
+  },
+  "combined": {
+   "ordinary": {
+    "n": 970,
+    "warned": 29,
+    "warned_rate": 0.0299,
+    "warned_ci95": [
+     0.0209,
+     0.0426
+    ],
+    "scam_verdict": 4,
+    "scam_verdict_rate": 0.0041,
+    "scam_verdict_ci95": [
+     0.0016,
+     0.0106
+    ]
+   },
+   "scam": {
+    "n": 129,
+    "warned": 129,
+    "warned_rate": 1.0,
+    "warned_ci95": [
+     0.9711,
+     1.0
+    ],
+    "scam_verdict": 129,
+    "scam_verdict_rate": 1.0,
+    "scam_verdict_ci95": [
+     0.9711,
+     1.0
+    ]
+   },
+   "spam": {
+    "n": 95,
+    "warned": 90,
+    "warned_rate": 0.9474,
+    "warned_ci95": [
+     0.8826,
+     0.9773
+    ],
+    "scam_verdict": 90,
+    "scam_verdict_rate": 0.9474,
+    "scam_verdict_ci95": [
+     0.8826,
+     0.9773
+    ]
+   },
+   "auc_suspicious_vs_ordinary": 0.996
+  }
+ },
+ "flags_by_label": {
+  "alert": {
+   "ordinary": 0.0,
+   "scam": 0.0078,
+   "spam": 0.0
+  },
+  "credentials": {
+   "ordinary": 0.0,
+   "scam": 0.0543,
+   "spam": 0.0
+  },
+  "link_odd": {
+   "ordinary": 0.0,
+   "scam": 0.0388,
+   "spam": 0.0632
+  },
+  "link_strong": {
+   "ordinary": 0.0,
+   "scam": 0.0233,
+   "spam": 0.0
+  },
+  "personal_info": {
+   "ordinary": 0.0021,
+   "scam": 0.0,
+   "spam": 0.0211
+  },
+  "premium_number": {
+   "ordinary": 0.0,
+   "scam": 0.3411,
+   "spam": 0.4947
+  },
+  "prize": {
+   "ordinary": 0.0,
+   "scam": 0.2558,
+   "spam": 0.0
+  },
+  "refund": {
+   "ordinary": 0.0,
+   "scam": 0.0155,
+   "spam": 0.0
+  },
+  "threat": {
+   "ordinary": 0.0,
+   "scam": 0.0078,
+   "spam": 0.0
+  },
+  "urgency": {
+   "ordinary": 0.0052,
+   "scam": 0.1318,
+   "spam": 0.0
+  },
+  "wrong_number": {
+   "ordinary": 0.0,
+   "scam": 0.0,
+   "spam": 0.0105
+  }
+ },
+ "combined_misses": [],
+ "combined_false_alarms": [
+  {
+   "text": "If india win or level series means this is record:)",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "I liked the new mobile",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Sometimes we put walls around our hearts,not just to be safe from getting hurt.. But to find out who cares enough to break the walls &amp; get closer.. GOODNOON:)",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "U can call now...",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Save yourself the stress. If the person has a dorm account, just send your account details and the money will be sent to you.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Hi.:)technical support.providing assistance to us customer through call and email:)",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Urgh, coach hot, smells of chip fat! Thanks again, especially for the duvet (not a predictive text word).",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "on a Tuesday night r u 4 real",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+   "kind": "ham",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Bbq this sat at mine from 6ish. Ur welcome 2 come",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "CERI U REBEL! SWEET DREAMZ ME LITTLE BUDDY!! C YA 2MORO! WHO NEEDS BLOKES",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "U 2.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Have you been practising your curtsey?",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Call to the number which is available in appointment. And ask to connect the call to waheed fathima.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "A famous quote : when you develop the ability to listen to 'anything' unconditionally without losing your temper or self confidence, it means you are ......... 'MARRIED'",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Take something for pain. If it moves however to any side in the next 6hrs see a doctor.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Hi this is yijue... It's regarding the 3230 textbook it's intro to algorithms second edition... I'm selling it for $50...",
+   "kind": "ham",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "Thanx a lot 4 ur help!",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "We have sent JD for Customer Service cum Accounts Executive to ur mail id, For details contact us",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Get ready to put on your excellent sub face :)",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Hello which the site to download songs its urgent pls",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "urgency"
+   ]
+  },
+  {
+   "text": "Your daily text from me \u2013 a favour this time",
+   "kind": "ham",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "26th OF JULY",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "make that 3! 4  sake?! x",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "No got new job at bar in airport on satsgettin 4.47per hour but means no lie in! keep in touch",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Yep then is fine 7.30 or 8.30 for ice age.",
+   "kind": "ham",
+   "verdict": "scam",
+   "flags": []
+  },
+  {
+   "text": "True. It is passable. And if you get a high score and apply for phd, you get 5years of salary. So it makes life easier.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Just send a text. We'll skype later.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": []
+  },
+  {
+   "text": "Please protect yourself from e-threats. YES bank never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody.",
+   "kind": "ham",
+   "verdict": "caution",
+   "flags": [
+    "personal_info"
+   ]
+  }
+ ]
+}
