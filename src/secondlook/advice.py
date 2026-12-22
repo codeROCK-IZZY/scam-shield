@@ -7,7 +7,10 @@ from typing import Any
 from secondlook.detector import Result
 
 REPORT = [
-    {"text": "Forward the text to 7726 (SPAM). Your carrier uses it to block the sender.", "url": "https://www.ctia.org/consumer-tips/how-to-report-spam"},
+    {
+        "text": "Forward the text to 7726 (SPAM). Your carrier uses it to block the sender.",
+        "url": "https://www.ctia.org/consumer-tips/how-to-report-spam",
+    },
     {"text": "Report it to the FTC.", "url": "https://reportfraud.ftc.gov/"},
 ]
 

@@ -50,6 +50,7 @@ def rows_for(name: str) -> list[dict[str, str]]:
     if name == "agency":
         items = json.loads((ROOT / "data" / "agency_examples.json").read_text(encoding="utf-8"))
         items = items["examples"] if isinstance(items, dict) else items
+
         # Robocall transcripts are scored as their own group: Second Look is built for texts and emails.
         def label(e: dict[str, str]) -> str:
             if e["label"] != "scam":
@@ -98,6 +99,7 @@ def run_variant(variant: str, rows: list[dict[str, str]], checker: Any = None) -
         elif variant == "review":
             res = checker.run(r["text"])
             score, verdict, flags = res["score"], res["verdict"], [f["id"] for f in res["flags"]]
+            r = {**r, "review_status": res["review"].get("status")}
         else:
             res = check(r["text"], use_model=variant == "combined")
             score, verdict, flags = res.score, res.verdict, [f.id for f in res.flags]
@@ -153,13 +155,18 @@ def main() -> None:
         variants.append("review")
     report: dict[str, Any] = {"set": a.set, "n": len(rows), "labels": dict(Counter(r["label"] for r in rows)), "variants": {}}
     md = [f"# Second Look on `{a.set}` ({len(rows)} messages)", ""]
-    md.append("| Variant | Ordinary texts warned about | Ordinary called 'scam' | Scam texts warned about | Scam texts called 'scam' | Spam warned about | AUC |")
+    md.append(
+        "| Variant | Ordinary texts warned about | Ordinary called 'scam' | Scam texts warned about | Scam texts called 'scam' | Spam warned about | AUC |"
+    )
     md.append("|---|---|---|---|---|---|---|")
     combined: list[dict[str, Any]] = []
     for v in variants:
         res = run_variant(v, rows, checker)
         s = summarize(res)
         report["variants"][v] = s
+        if v == "review":
+            report["review_status"] = dict(Counter(x["review_status"] for x in res))
+            md.append(f"| (second opinion status: {report['review_status']}) | | | | | | |")
         if v == "combined":
             combined = res
             report["flags_by_label"] = flag_table(res)
@@ -185,7 +192,7 @@ def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / f"{a.set}.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     (REPORTS / f"{a.set}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md[:3 + len(variants) + 1]))
+    print("\n".join(md[: 3 + len(variants) + 1]))
 
 
 if __name__ == "__main__":

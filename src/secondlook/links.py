@@ -22,6 +22,7 @@ RISKY_TLDS = {"top", "xyz", "icu", "cyou", "buzz", "click", "link", "vip", "shop
               "sbs", "cfd", "lol", "win", "bond", "rest", "work", "support", "help", "cc", "pw", "tk", "ml", "ga", "cf", "gq",
               "cn", "ru", "su", "monster", "beauty", "hair", "skin", "boats", "mom", "today", "xin", "asia"}  # fmt: skip
 TWO_PART_SUFFIXES = {"co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "co.nz", "co.in", "com.br", "co.za", "com.mx", "co.jp"}
+COMMON_TLDS = {"com", "net", "org", "gov", "us", "co", "io", "me", "ly", "uk", "to"}
 NOT_LINKS = {"e.g", "i.e", "a.m", "p.m", "u.s", "st.", "mr.", "dr.", "etc"}
 
 
@@ -72,7 +73,7 @@ def find_links(text: str) -> list[Link]:
     seen: set[str] = set()
     for m in LINK.finditer(text):
         raw = m.group(0).rstrip(".,;:!?)\"'")
-        if raw.lower() in NOT_LINKS or re.fullmatch(r"[\d.]+", raw) and not IP_HOST.match(_host(raw)):
+        if raw.lower() in NOT_LINKS or (re.fullmatch(r"[\d.]+", raw) and not IP_HOST.match(_host(raw))):
             continue
         host = _host(raw)
         if "." not in host or host in seen:
@@ -80,7 +81,7 @@ def find_links(text: str) -> list[Link]:
         tld = host.rsplit(".", 1)[-1]
         if not IP_HOST.match(host) and (len(tld) < 2 or tld.isdigit()):
             continue
-        if re.fullmatch(r"[a-z]+\.[a-z]+", raw.lower()) and tld not in RISKY_TLDS | {"com", "net", "org", "gov", "us", "co", "io", "me", "ly", "uk", "to"}:
+        if re.fullmatch(r"[a-z]+\.[a-z]+", raw.lower()) and tld not in RISKY_TLDS | COMMON_TLDS:
             continue  # "end.So" (missing space after a full stop) isn't a link
         seen.add(host)
         domain = registrable(host)

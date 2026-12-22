@@ -22,7 +22,7 @@ def main() -> None:
         return
     print(f"\n{out['headline'].upper()}  ({out['points']} warning points)\n")
     for f in out["flags"]:
-        print(f"  [{f['tier']}] {f['title']}: \"{f['quote']}\"\n      {f['why']}")
+        print(f'  [{f["tier"]}] {f["title"]}: "{f["quote"]}"\n      {f["why"]}')
     for step in out["advice"]["steps"]:
         print(f"  - {step['text']}" + (f" {step['url']}" if step.get("url") else ""))
     print()

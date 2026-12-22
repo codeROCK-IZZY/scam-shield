@@ -70,9 +70,8 @@ class Checker:
     def __init__(self, model: Any = None) -> None:
         self.model = model
         g = StateGraph(State)
-        g.add_node("inspect", self._inspect)
-        g.add_node("review", self._review)
-        g.add_node("advise", self._advise)
+        for name in ("inspect", "review", "advise"):
+            g.add_node(name, getattr(self, "_" + name))
         g.set_entry_point("inspect")
         g.add_conditional_edges("inspect", self._route, {"review": "review", "advise": "advise"})
         g.add_edge("review", "advise")

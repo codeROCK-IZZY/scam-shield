@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import re
+from itertools import pairwise
 
-URL = re.compile(r"(?:(?:https?|hxxps?)://|www\.)\S+|\b[a-z0-9-]+(?:\.|\[\.\])(?:com|net|org|co|uk|us|info|top|xyz|ly|me|io|gov|biz|click|link|shop|vip|icu|cn|ru|in)\b\S*", re.I)
+URL = re.compile(
+    r"(?:(?:https?|hxxps?)://|www\.)\S+|\b[a-z0-9-]+(?:\.|\[\.\])(?:com|net|org|co|uk|us|info|top|xyz|ly|me|io|gov|biz|click|link|shop|vip|icu|cn|ru|in)\b\S*",
+    re.I,
+)
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
-PHONE = re.compile(r"(?<![\w$£€])(?:\+?\d[\s().-]?){7,15}\d\b")
-MONEY = re.compile(r"(?:[$£€�]|\brs\.?\s?|\binr\s?|\busd\s?)\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:dollars|pounds|usd|gbp)\b", re.I)
+PHONE = re.compile(r"(?<![\w$£€])(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b|(?<![\w$£€])(?:\+?\d[\s().-]?){7,15}\d\b")
+MONEY = re.compile(
+    r"(?:[$£€�]|\brs\.?\s?|\binr\s?|\busd\s?)\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:dollars|pounds|usd|gbp)\b", re.I
+)
 NUMBER = re.compile(r"\d+")
 TOKEN = re.compile(r"[a-z][a-z']*[a-z]|[a-z]|!")
 
@@ -30,4 +36,4 @@ def tokens(text: str) -> list[str]:
 def features(text: str) -> list[str]:
     """Words and word pairs. Training (scikit-learn) and the live check (pure Python) both call this."""
     t = tokens(text)
-    return t + [f"{a} {b}" for a, b in zip(t, t[1:], strict=False)]
+    return t + [f"{a} {b}" for a, b in pairwise(t)]

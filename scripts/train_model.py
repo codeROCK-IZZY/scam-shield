@@ -24,7 +24,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedKFold
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -77,7 +77,9 @@ def main() -> None:
     dprob = 1 / (1 + np.exp(-dlogit))
     ham = np.sort(dprob[dy == 0])
     agree = float(ham[int(np.ceil(len(ham) * (1 - AGREE_MAX_FP)))])
-    print(f"agree threshold {agree:.4f}: ordinary dev above it {np.mean(dprob[dy == 0] >= agree):.4f}, suspicious dev above it {np.mean(dprob[dy == 1] >= agree):.4f}")
+    print(
+        f"agree threshold {agree:.4f}: ordinary dev above it {np.mean(dprob[dy == 0] >= agree):.4f}, suspicious dev above it {np.mean(dprob[dy == 1] >= agree):.4f}"
+    )
 
     idf = vec.idf_
     vocab = {t: [round(float(idf[i]), 5), round(float(lr.coef_[0][i]), 5)] for t, i in sorted(vec.vocabulary_.items())}

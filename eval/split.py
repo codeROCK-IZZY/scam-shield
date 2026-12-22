@@ -35,7 +35,7 @@ def main() -> None:
         by_label[key[0]].append(key)
     rng = random.Random(2026)
     split: dict[str, str] = {}
-    for label, keys in sorted(by_label.items()):
+    for _label, keys in sorted(by_label.items()):
         keys.sort(key=lambda k: hashlib.sha256(k[1].encode()).hexdigest())
         rng.shuffle(keys)
         n = len(keys)
