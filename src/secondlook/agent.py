@@ -97,8 +97,10 @@ class Checker:
         known = {_squash(f.quote) for f in r.flags}
         added = []
         for sg in signs:
-            if _squash(sg["quote"]) in known:
+            q = _squash(sg["quote"])
+            if any(q in k or k in q for k in known if k):  # already shown, maybe in fewer words
                 continue
+            known.add(q)
             start = s["text"].lower().find(sg["quote"].lower())
             r.flags.append(Flag("model_noticed", "medium", sg["sign"][:1].upper() + sg["sign"][1:],
                                 "Noticed by the AI second opinion. The quoted words are checked to be in your message.",
