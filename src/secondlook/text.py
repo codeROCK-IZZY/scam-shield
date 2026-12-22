@@ -8,9 +8,8 @@ URL = re.compile(r"(?:(?:https?|hxxps?)://|www\.)\S+|\b[a-z0-9-]+(?:\.|\[\.\])(?
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 PHONE = re.compile(r"(?<![\w$£€])(?:\+?\d[\s().-]?){7,15}\d\b")
 MONEY = re.compile(r"(?:[$£€�]|\brs\.?\s?|\binr\s?|\busd\s?)\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:dollars|pounds|usd|gbp)\b", re.I)
-SHORTCODE = re.compile(r"\b\d{4,6}\b")
 NUMBER = re.compile(r"\d+")
-TOKEN = re.compile(r"x[a-z]+x|[a-z][a-z']*[a-z]|[a-z]|!")
+TOKEN = re.compile(r"[a-z][a-z']*[a-z]|[a-z]|!")
 
 
 def mask(text: str) -> str:
@@ -19,13 +18,12 @@ def mask(text: str) -> str:
 
 
 def tokens(text: str) -> list[str]:
+    """Words only. Links, emails, amounts, phone numbers and other digits are dropped: in the 2010s training texts their
+    mere presence meant spam, but today's ordinary texts (codes, reminders, bank alerts) are full of them. Links get their
+    own explicit check in links.py instead."""
     s = text.lower()
-    s = URL.sub(" xurlx ", s)
-    s = EMAIL.sub(" xemailx ", s)
-    s = MONEY.sub(" xmoneyx ", s)
-    s = PHONE.sub(" xphonex ", s)
-    s = SHORTCODE.sub(" xshortx ", s)
-    s = NUMBER.sub(" xnumx ", s)
+    for pat in (URL, EMAIL, MONEY, PHONE, NUMBER):
+        s = pat.sub(" ", s)
     return TOKEN.findall(s)
 
 

@@ -10,11 +10,11 @@
   "rules": {
    "ordinary": {
     "n": 970,
-    "warned": 7,
-    "warned_rate": 0.0072,
+    "warned": 1,
+    "warned_rate": 0.001,
     "warned_ci95": [
-     0.0035,
-     0.0148
+     0.0002,
+     0.0058
     ],
     "scam_verdict": 0,
     "scam_verdict_rate": 0.0,
@@ -25,44 +25,44 @@
    },
    "scam": {
     "n": 129,
-    "warned": 77,
-    "warned_rate": 0.5969,
+    "warned": 110,
+    "warned_rate": 0.8527,
     "warned_ci95": [
-     0.5106,
-     0.6776
+     0.7814,
+     0.9036
     ],
-    "scam_verdict": 45,
-    "scam_verdict_rate": 0.3488,
+    "scam_verdict": 38,
+    "scam_verdict_rate": 0.2946,
     "scam_verdict_ci95": [
-     0.272,
-     0.4344
+     0.2228,
+     0.3783
     ]
    },
    "spam": {
     "n": 95,
-    "warned": 53,
-    "warned_rate": 0.5579,
+    "warned": 59,
+    "warned_rate": 0.6211,
     "warned_ci95": [
-     0.4577,
-     0.6536
+     0.5206,
+     0.7121
     ],
-    "scam_verdict": 3,
-    "scam_verdict_rate": 0.0316,
+    "scam_verdict": 1,
+    "scam_verdict_rate": 0.0105,
     "scam_verdict_ci95": [
-     0.0108,
-     0.0888
+     0.0019,
+     0.0572
     ]
    },
-   "auc_suspicious_vs_ordinary": 0.7873
+   "auc_suspicious_vs_ordinary": 0.8769
   },
   "text": {
    "ordinary": {
     "n": 970,
-    "warned": 29,
-    "warned_rate": 0.0299,
+    "warned": 4,
+    "warned_rate": 0.0041,
     "warned_ci95": [
-     0.0209,
-     0.0426
+     0.0016,
+     0.0106
     ],
     "scam_verdict": 4,
     "scam_verdict_rate": 0.0041,
@@ -73,83 +73,83 @@
    },
    "scam": {
     "n": 129,
-    "warned": 129,
-    "warned_rate": 1.0,
+    "warned": 126,
+    "warned_rate": 0.9767,
     "warned_ci95": [
-     0.9711,
-     1.0
+     0.9339,
+     0.9921
     ],
-    "scam_verdict": 129,
-    "scam_verdict_rate": 1.0,
+    "scam_verdict": 126,
+    "scam_verdict_rate": 0.9767,
     "scam_verdict_ci95": [
-     0.9711,
-     1.0
+     0.9339,
+     0.9921
     ]
    },
    "spam": {
     "n": 95,
-    "warned": 90,
-    "warned_rate": 0.9474,
+    "warned": 76,
+    "warned_rate": 0.8,
     "warned_ci95": [
-     0.8826,
-     0.9773
+     0.7086,
+     0.8681
     ],
-    "scam_verdict": 89,
-    "scam_verdict_rate": 0.9368,
+    "scam_verdict": 76,
+    "scam_verdict_rate": 0.8,
     "scam_verdict_ci95": [
-     0.869,
-     0.9707
+     0.7086,
+     0.8681
     ]
    },
-   "auc_suspicious_vs_ordinary": 0.9947
+   "auc_suspicious_vs_ordinary": 0.9877
   },
   "combined": {
    "ordinary": {
     "n": 970,
-    "warned": 29,
-    "warned_rate": 0.0299,
+    "warned": 1,
+    "warned_rate": 0.001,
     "warned_ci95": [
-     0.0209,
-     0.0426
+     0.0002,
+     0.0058
     ],
-    "scam_verdict": 4,
-    "scam_verdict_rate": 0.0041,
+    "scam_verdict": 0,
+    "scam_verdict_rate": 0.0,
     "scam_verdict_ci95": [
-     0.0016,
-     0.0106
+     0.0,
+     0.0039
     ]
    },
    "scam": {
     "n": 129,
-    "warned": 129,
-    "warned_rate": 1.0,
+    "warned": 110,
+    "warned_rate": 0.8527,
     "warned_ci95": [
-     0.9711,
-     1.0
+     0.7814,
+     0.9036
     ],
-    "scam_verdict": 129,
-    "scam_verdict_rate": 1.0,
+    "scam_verdict": 74,
+    "scam_verdict_rate": 0.5736,
     "scam_verdict_ci95": [
-     0.9711,
-     1.0
+     0.4874,
+     0.6556
     ]
    },
    "spam": {
     "n": 95,
-    "warned": 90,
-    "warned_rate": 0.9474,
+    "warned": 59,
+    "warned_rate": 0.6211,
     "warned_ci95": [
-     0.8826,
-     0.9773
+     0.5206,
+     0.7121
     ],
-    "scam_verdict": 90,
-    "scam_verdict_rate": 0.9474,
+    "scam_verdict": 7,
+    "scam_verdict_rate": 0.0737,
     "scam_verdict_ci95": [
-     0.8826,
-     0.9773
+     0.0361,
+     0.1444
     ]
    },
-   "auc_suspicious_vs_ordinary": 0.996
+   "auc_suspicious_vs_ordinary": 0.9916
   }
  },
  "flags_by_label": {
@@ -163,29 +163,44 @@
    "scam": 0.0543,
    "spam": 0.0
   },
-  "link_odd": {
+  "free_offer": {
+   "ordinary": 0.0,
+   "scam": 0.1318,
+   "spam": 0.0632
+  },
+  "generic_greeting": {
    "ordinary": 0.0,
    "scam": 0.0388,
-   "spam": 0.0632
+   "spam": 0.0
+  },
+  "link_odd": {
+   "ordinary": 0.0,
+   "scam": 0.0465,
+   "spam": 0.0737
   },
   "link_strong": {
    "ordinary": 0.0,
-   "scam": 0.0233,
+   "scam": 0.031,
+   "spam": 0.0
+  },
+  "money_offer": {
+   "ordinary": 0.0,
+   "scam": 0.0078,
    "spam": 0.0
   },
   "personal_info": {
-   "ordinary": 0.0021,
-   "scam": 0.0,
-   "spam": 0.0211
+   "ordinary": 0.001,
+   "scam": 0.031,
+   "spam": 0.0
   },
   "premium_number": {
    "ordinary": 0.0,
-   "scam": 0.3411,
-   "spam": 0.4947
+   "scam": 0.4651,
+   "spam": 0.5579
   },
   "prize": {
    "ordinary": 0.0,
-   "scam": 0.2558,
+   "scam": 0.3256,
    "spam": 0.0
   },
   "refund": {
@@ -195,13 +210,23 @@
   },
   "threat": {
    "ordinary": 0.0,
-   "scam": 0.0078,
+   "scam": 0.0155,
    "spam": 0.0
   },
   "urgency": {
-   "ordinary": 0.0052,
-   "scam": 0.1318,
+   "ordinary": 0.0072,
+   "scam": 0.155,
+   "spam": 0.0105
+  },
+  "waiting_message": {
+   "ordinary": 0.0,
+   "scam": 0.0853,
    "spam": 0.0
+  },
+  "wording": {
+   "ordinary": 0.0,
+   "scam": 0.8295,
+   "spam": 0.5684
   },
   "wrong_number": {
    "ordinary": 0.0,
@@ -209,180 +234,106 @@
    "spam": 0.0105
   }
  },
- "combined_misses": [],
+ "combined_misses": [
+  {
+   "text": "\tDo you want a new Video phone? 600 anytime any network mins 400 Inclusive Video calls AND downloads 5 per week Free delTOMORROW call 08002888812 or reply NOW",
+   "kind": "smishing",
+   "score": 0.987
+  },
+  {
+   "text": "\tBloomberg -Message center +447797706009 Why wait? Apply for your futur",
+   "kind": "smishing",
+   "score": 0.914
+  },
+  {
+   "text": "XCLUSIVE@CLUBSAISAI 2MOROW 28/5 SOIREE SPECIALE ZOUK WITH NICHOLS FROM PARIS.FREE ROSES 2 ALL LADIES !!! info: 07946746291/07880867867",
+   "kind": "smishing",
+   "score": 0.708
+  },
+  {
+   "text": "We tried to call you re your reply to our sms for a video mobile 750 mins UNLIMITED TEXT + free camcorder Reply of call 08000930705 Now",
+   "kind": "smishing",
+   "score": 0.998
+  },
+  {
+   "text": "\tWe tried to call you re your reply to our sms for a video mobile 750 mins UNLIMITED TEXT + free camcorder Reply of call 08000930705 Now",
+   "kind": "smishing",
+   "score": 0.998
+  },
+  {
+   "text": "Friendly reminder don't forget to confirm your SAM update from the other day!\ufffdhttp://rghst.us/Htcdlas Reply STOP to opt out",
+   "kind": "smishing",
+   "score": 0.989
+  },
+  {
+   "text": "\tXCLUSIVE@CLUBSAISAI 2MOROW 28/5 SOIREE SPECIALE ZOUK WITH NICHOLS FROM PARIS.FREE ROSES 2 ALL LADIES !!! info: 07946746291/07880867867",
+   "kind": "smishing",
+   "score": 0.708
+  },
+  {
+   "text": "Do you want a new video handset? 750 anytime any network mins? Half Price Line Rental? Camcorder? Reply or call 08000930705 for delivery tomorrow",
+   "kind": "smishing",
+   "score": 0.966
+  },
+  {
+   "text": "! Had your mobile 11mths+? You are entitled to update to the latest colour camera mobile for Free! Call The Mobile Update Co FREE on 08002986906",
+   "kind": "smishing",
+   "score": 0.99
+  },
+  {
+   "text": "\tReminder: You have not downloaded the content you have already paid for. Goto http://doit. mymoby. tv/ to collect your content.",
+   "kind": "smishing",
+   "score": 0.603
+  },
+  {
+   "text": "Update_Now - Xmas Offer! Latest Motorola, SonyEricsson & Nokia & FREE Bluetooth! Double Mins & 1000 Txt on Orange. Call MobileUpd8 on 08000839402 or call2optout/F4Q=",
+   "kind": "smishing",
+   "score": 0.996
+  },
+  {
+   "text": "P just made your holidays more fun. Buy any HP pavilion notebook & get a Kodak camera. Shoot it. Share it. T&C apply. HP World: WOC Rd 9986686555 / 991697439",
+   "kind": "smishing",
+   "score": 0.769
+  },
+  {
+   "text": "Reminder: You have not downloaded the content you have already paid for. Goto http://doit. mymoby. tv/ to collect your content.",
+   "kind": "smishing",
+   "score": 0.603
+  },
+  {
+   "text": "\tDo you want a new video handset? 750 anytime any network mins? Half Price Line Rental? Camcorder? Reply or call 08000930705 for delivery tomorrow",
+   "kind": "smishing",
+   "score": 0.966
+  },
+  {
+   "text": "Loan  INR5,00,000 - 7,50,000. Homeowners + Tenants welcome. Have you been previously refused? We can still help. Call Free 0800 1956669 ",
+   "kind": "smishing",
+   "score": 0.865
+  },
+  {
+   "text": "Urgent -call 09066649731from Landline. Your complimentary 4* Ibiza Holiday or \u00a310,000 cash await collection SAE T&Cs PO BOX 434 SK3 8WP 150ppm 18+",
+   "kind": "smishing",
+   "score": 0.985
+  },
+  {
+   "text": "You are entitled to update to the latest colour camera mobile for Free! Call The Mobile Update VCo FREE on 08002986906",
+   "kind": "smishing",
+   "score": 0.99
+  },
+  {
+   "text": "\teeta  (25/F) is inviting you to be her friend. Reply YES-440 or NO-440 See her: www.SMS.ac/u/nat2708198",
+   "kind": "smishing",
+   "score": 0.829
+  },
+  {
+   "text": "Todays Vodafone numbers ending 5263 are selected to receive a Rs.2,00,000 award. If you have a match please call 6200992462 quoting claim code 4267 standard rates apply",
+   "kind": "smishing",
+   "score": 0.99
+  }
+ ],
  "combined_false_alarms": [
   {
-   "text": "If india win or level series means this is record:)",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "I liked the new mobile",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Sometimes we put walls around our hearts,not just to be safe from getting hurt.. But to find out who cares enough to break the walls &amp; get closer.. GOODNOON:)",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "U can call now...",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Save yourself the stress. If the person has a dorm account, just send your account details and the money will be sent to you.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Hi.:)technical support.providing assistance to us customer through call and email:)",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Urgh, coach hot, smells of chip fat! Thanks again, especially for the duvet (not a predictive text word).",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "on a Tuesday night r u 4 real",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
-   "kind": "ham",
-   "verdict": "scam",
-   "flags": []
-  },
-  {
-   "text": "Bbq this sat at mine from 6ish. Ur welcome 2 come",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "CERI U REBEL! SWEET DREAMZ ME LITTLE BUDDY!! C YA 2MORO! WHO NEEDS BLOKES",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "U 2.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Have you been practising your curtsey?",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Call to the number which is available in appointment. And ask to connect the call to waheed fathima.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "A famous quote : when you develop the ability to listen to 'anything' unconditionally without losing your temper or self confidence, it means you are ......... 'MARRIED'",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Take something for pain. If it moves however to any side in the next 6hrs see a doctor.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Hi this is yijue... It's regarding the 3230 textbook it's intro to algorithms second edition... I'm selling it for $50...",
-   "kind": "ham",
-   "verdict": "scam",
-   "flags": []
-  },
-  {
-   "text": "Thanx a lot 4 ur help!",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "We have sent JD for Customer Service cum Accounts Executive to ur mail id, For details contact us",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Get ready to put on your excellent sub face :)",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Hello which the site to download songs its urgent pls",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": [
-    "urgency"
-   ]
-  },
-  {
-   "text": "Your daily text from me \u2013 a favour this time",
-   "kind": "ham",
-   "verdict": "scam",
-   "flags": []
-  },
-  {
-   "text": "26th OF JULY",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "make that 3! 4  sake?! x",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "No got new job at bar in airport on satsgettin 4.47per hour but means no lie in! keep in touch",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Yep then is fine 7.30 or 8.30 for ice age.",
-   "kind": "ham",
-   "verdict": "scam",
-   "flags": []
-  },
-  {
-   "text": "True. It is passable. And if you get a high score and apply for phd, you get 5years of salary. So it makes life easier.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Just send a text. We'll skype later.",
-   "kind": "ham",
-   "verdict": "caution",
-   "flags": []
-  },
-  {
-   "text": "Please protect yourself from e-threats. YES bank never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody.",
+   "text": "Great. So should i send you my account number.",
    "kind": "ham",
    "verdict": "caution",
    "flags": [

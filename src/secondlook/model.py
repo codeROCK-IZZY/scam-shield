@@ -1,6 +1,6 @@
-"""Run the trained text model and the combiner from a small JSON file, in plain Python.
+"""Run the trained text model from a small JSON file, in plain Python.
 
-scripts/train_model.py fits them with scikit-learn and writes data/model.json. The live check only needs a dictionary
+scripts/train_model.py fits it with scikit-learn and writes data/model.json. The live check only needs a dictionary
 lookup and a few sums, so the serverless package stays small and starts fast.
 """
 
@@ -34,8 +34,9 @@ def text_logit(text: str, m: dict[str, Any] | None = None) -> float:
     return score
 
 
-def combine(row: dict[str, float], m: dict[str, Any] | None = None) -> float:
-    """Probability that the message is a scam or unwanted spam, from the text score and the red-flag counts."""
+def strongest_words(text: str, m: dict[str, Any] | None = None, k: int = 3) -> list[str]:
+    """The message's own words that pushed the text score up most, so the wording sign can quote its reason."""
     m = m or load()
-    z = float(m["combiner"]["intercept"]) + sum(float(c) * row[k] for k, c in m["combiner"]["coef"].items())
-    return 1.0 / (1.0 + math.exp(-z))
+    vocab: dict[str, list[float]] = m["text"]["vocab"]
+    terms = sorted({t for t in features(text) if t in vocab and vocab[t][1] > 0}, key=lambda t: -vocab[t][0] * vocab[t][1])
+    return [t for t in terms if t != "!"][:k]

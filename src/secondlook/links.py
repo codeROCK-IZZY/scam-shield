@@ -100,6 +100,10 @@ def find_links(text: str) -> list[Link]:
             named = [b["name"] for b in brands() if b["domains"] and _names_brand(host, b)]
             if named:
                 link.problems.append(f"uses the name {named[0]} but isn't one of {named[0]}'s real websites")
+        if re.search(r"\.(?:apk|exe|ipa|scr|msi|bat|dmg|xapk)(?:$|[?#])", raw.split("//")[-1], re.I):
+            link.problems.append("downloads an app or program file, which can take over your phone")
+        if re.fullmatch(r"[\d-]{6,}", domain.split(".")[0]):
+            link.problems.append("uses a website name made only of numbers")
         if host.count(".") >= 3 and not link.official_for:
             link.problems.append("has an unusually long chain of sub-addresses")
         out.append(link)

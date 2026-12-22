@@ -3,10 +3,12 @@
 Sets:
   dev      the dev split (used while building; thresholds were picked here)
   test     the held-out split; run once, at the end, with --final
-  modern   40 ordinary modern texts written before any detection code (false alarms only)
+  modern   40 ordinary modern texts written before any detection code; became a development set after the first run
+  holdout  40 more ordinary modern texts, frozen after that first run and before any fix; run once, with --final
   agency   scam and real texts quoted verbatim by government agencies, carriers and banks (data/agency_examples.json)
 
-Variants: rules (red flags and link checks only), text (the trained text model only), combined (the app's default),
+Variants: rules (red flags and link checks only), text (the trained text model alone, at its dev-picked threshold),
+combined (the app's default: signs plus the text model as corroboration),
 and with --review, combined plus the AI second opinion (free models; small sets only).
 
     python eval/evaluate.py dev
@@ -27,7 +29,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from secondlook.detector import check, decide  # noqa: E402
+from secondlook.detector import check  # noqa: E402
 from secondlook.model import load, text_logit  # noqa: E402
 
 REPORTS = ROOT / "eval" / "reports"
@@ -41,8 +43,9 @@ def rows_for(name: str) -> list[dict[str, str]]:
         lab = {"ham": "ordinary", "smishing": "scam", "spam": "spam"}
         return [{"text": r["TEXT"], "label": lab[r["LABEL"].strip().lower()], "kind": r["LABEL"].strip().lower()}
                 for i, r in enumerate(data) if split[str(i)] == name]  # fmt: skip
-    if name == "modern":
-        msgs = json.loads((ROOT / "data" / "modern_legit.json").read_text(encoding="utf-8"))["messages"]
+    if name in ("modern", "holdout"):
+        file = "modern_legit.json" if name == "modern" else "modern_legit_holdout.json"
+        msgs = json.loads((ROOT / "data" / file).read_text(encoding="utf-8"))["messages"]
         return [{"text": m["text"], "label": "ordinary", "kind": m["type"]} for m in msgs]
     if name == "agency":
         items = json.loads((ROOT / "data" / "agency_examples.json").read_text(encoding="utf-8"))
@@ -85,7 +88,7 @@ def run_variant(variant: str, rows: list[dict[str, str]], checker: Any = None) -
         if variant == "text":
             z = text_logit(r["text"], m)
             score = 1 / (1 + math.exp(-z))
-            verdict, flags = decide(score, 0, m["text_thresholds"]), []
+            verdict, flags = ("scam" if score >= m["agree_threshold"] else "low"), []  # one threshold, alone
         elif variant == "review":
             res = checker.run(r["text"])
             score, verdict, flags = res["score"], res["verdict"], [f["id"] for f in res["flags"]]
@@ -124,12 +127,12 @@ def flag_table(results: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("set", choices=["dev", "test", "modern", "agency"])
+    ap.add_argument("set", choices=["dev", "test", "modern", "holdout", "agency"])
     ap.add_argument("--final", action="store_true", help="required for the held-out test set")
     ap.add_argument("--review", action="store_true", help="also run the AI second opinion (needs a free model key)")
     a = ap.parse_args()
-    if a.set == "test" and not a.final:
-        raise SystemExit("The test set is run once, at the end. Pass --final if that's now.")
+    if a.set in ("test", "holdout") and not a.final:
+        raise SystemExit(f"The {a.set} set is run once, at the end. Pass --final if that's now.")
     rows = rows_for(a.set)
     variants = ["rules", "text", "combined"]
     checker = None
