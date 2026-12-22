@@ -19,6 +19,9 @@ def test_every_warning_quotes_the_message():
     r = check(text)
     assert r.verdict == "scam"
     for f in r.flags:
+        if f.id == "wording":  # corroboration only: names its words, highlights nothing
+            assert f.start == -1 and not f.quote
+            continue
         assert f.quote and f.quote.lower() in text.lower()
 
 

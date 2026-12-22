@@ -97,16 +97,13 @@ def features_for(text: str) -> tuple[dict[str, float], list[Flag], list[Link], l
 
 
 def wording_flag(text: str) -> Flag:
-    words = strongest_words(text)
-    quote, start = "", -1
-    for w in words:
-        m = re.search(r"\b" + r"\W+".join(map(re.escape, w.split())) + r"\b", text, re.I)
-        if m:
-            quote, start = m.group(0), m.start()
-            break
+    """Corroboration from the text model. It has no single phrase to point at, so it names its strongest words instead of
+    highlighting one; the warning itself always rests on the quoted signs."""
+    words = [w for w in strongest_words(text, k=6) if len(w) >= 4][:3]
+    listed = ", ".join(f"'{w}'" for w in words)
     return Flag("wording", "medium", "Worded like known scam texts",
-                "Besides the signs above, the wording is close to scam and spam texts the model learned from ("
-                + ", ".join(f"'{w}'" for w in words) + ").", quote, start, start + len(quote) if start >= 0 else -1)  # fmt: skip
+                "Besides the signs above, the overall wording is close to scam and spam texts the model learned from"
+                + (f" (strongest words: {listed})." if words else "."), "", -1, -1)  # fmt: skip
 
 
 def decide(points: int) -> Verdict:

@@ -15,6 +15,12 @@ from typing import Any
 
 from secondlook.text import features
 
+FILLER = set(
+    "a an the to of in on at for from by with and or but is are was be been am you your u ur we us our i me my it its this that "
+    "these those have has had do does did can will would could should please now just get got all any no not out up so if as "
+    "here there what when who how hi hello hey dear".split()
+)
+
 
 @cache
 def load() -> dict[str, Any]:
@@ -39,4 +45,6 @@ def strongest_words(text: str, m: dict[str, Any] | None = None, k: int = 3) -> l
     m = m or load()
     vocab: dict[str, list[float]] = m["text"]["vocab"]
     terms = sorted({t for t in features(text) if t in vocab and vocab[t][1] > 0}, key=lambda t: -vocab[t][0] * vocab[t][1])
-    return [t for t in terms if t != "!"][:k]
+    # Quote words that mean something: "your" or "to" may weigh a lot but explain nothing to a reader.
+    telling = [t for t in terms if not all(w in FILLER or len(w) < 3 for w in t.split())]
+    return telling[:k]
